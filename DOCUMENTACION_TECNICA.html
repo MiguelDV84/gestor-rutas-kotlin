@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Ruta Personal 2 - Documentación Técnica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --geist-foreground: #000;
+            --geist-background: #fff;
+            --geist-border: #eaeaea;
+            --geist-accent: #0070f3;
+            --geist-success: #0070f3;
+            --geist-error: #ee0000;
+            --geist-secondary: #666;
+            --geist-code-bg: #fafafa;
+            --geist-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --geist-foreground: #fff;
+                --geist-background: #000;
+                --geist-border: #333;
+                --geist-code-bg: #111;
+                --geist-secondary: #888;
+            }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--geist-foreground);
+            background: var(--geist-background);
+            padding: 0;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        header {
+            border-bottom: 1px solid var(--geist-border);
+            padding-bottom: 40px;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin-top: 60px;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--geist-border);
+        }
+
+        h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 16px;
+        }
+
+        h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--geist-foreground);
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: var(--geist-secondary);
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            background: var(--geist-code-bg);
+            border: 1px solid var(--geist-border);
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            background: var(--geist-background);
+            border: 1px solid var(--geist-border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--geist-shadow);
+        }
+
+        .diagram {
+            background: var(--geist-code-bg);
+            border: 1px solid var(--geist-border);
+            border-radius: 8px;
+            padding: 24px;
+            margin: 24px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 32px 0;
+        }
+
+        .feature-card {
+            background: var(--geist-background);
+            border: 1px solid var(--geist-border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            color: var(--geist-secondary);
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background: var(--geist-background);
+            border: 1px solid var(--geist-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--geist-border);
+        }
+
+        th {
+            background: var(--geist-code-bg);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        code {
+            background: var(--geist-code-bg);
+            border: 1px solid var(--geist-border);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        pre {
+            background: var(--geist-code-bg);
+            border: 1px solid var(--geist-border);
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        pre code {
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            border-color: var(--geist-accent);
+            color: #01579b;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            border-color: #ff9800;
+            color: #e65100;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            color: #1b5e20;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .toc {
+            background: var(--geist-code-bg);
+            border: 1px solid var(--geist-border);
+            border-radius: 8px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .toc a {
+            color: var(--geist-accent);
+            text-decoration: none;
+            display: block;
+            padding: 6px 0;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .stat-box {
+            background: var(--geist-code-bg);
+            border: 1px solid var(--geist-border);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--geist-accent);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--geist-secondary);
+            margin-top: 4px;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 32px 0;
+            flex-wrap: wrap;
+        }
+
+        .flow-box {
+            background: var(--geist-background);
+            border: 2px solid var(--geist-border);
+            border-radius: 8px;
+            padding: 16px 24px;
+            min-width: 120px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .flow-arrow {
+            font-size: 24px;
+            color: var(--geist-secondary);
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .tech-item {
+            background: var(--geist-code-bg);
+            border: 1px solid var(--geist-border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .tech-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .tech-version {
+            font-size: 14px;
+            color: var(--geist-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗺️ Mi Ruta Personal 2</h1>
+            <p class="subtitle">Documentación Técnica Completa</p>
+            <div style="margin-top: 16px;">
+                <span class="badge">Android</span>
+                <span class="badge">Kotlin</span>
+                <span class="badge">Jetpack Compose</span>
+                <span class="badge">Room</span>
+                <span class="badge">GPS</span>
+            </div>
+        </header>
+
+        <!-- Índice -->
+        <div class="toc">
+            <h3>📋 Índice</h3>
+            <a href="#descripcion">1. Descripción del Proyecto</a>
+            <a href="#objetivos">2. Objetivos y Metas</a>
+            <a href="#arquitectura">3. Arquitectura</a>
+            <a href="#modelo-datos">4. Modelo de Datos</a>
+            <a href="#funcionalidades">5. Funcionalidades</a>
+            <a href="#decisiones">6. Decisiones Técnicas</a>
+            <a href="#dificultades">7. Dificultades Encontradas</a>
+            <a href="#mejoras">8. Mejoras Futuras</a>
+            <a href="#ampliaciones">9. Ampliaciones Voluntarias (NUEVO)</a>
+            <a href="#ejecucion">10. Instrucciones de Ejecución</a>
+        </div>
+
+        <!-- Descripción -->
+        <section id="descripcion">
+            <h2>📱 Descripción del Proyecto</h2>
+            <p><strong>Mi Ruta Personal 2</strong> es una aplicación Android nativa desarrollada en Kotlin que permite a los usuarios grabar rutas GPS mientras realizan actividades al aire libre como caminatas, carreras o excursiones.</p>
+
+            <p>La aplicación registra automáticamente la ubicación del usuario cada 10 segundos durante la grabación, calcula métricas en tiempo real (distancia, tiempo, velocidad media) y permite marcar puntos de interés especiales llamados "waypoints" que pueden incluir una descripción textual y una fotografía tomada desde la cámara del dispositivo.</p>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">Archivos Kotlin</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">~2.8K</div>
+                    <div class="stat-label">Líneas de Código</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Entidades de Datos</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Pantallas</div>
+                </div>
+                <div class="stat-box" style="border: 2px solid #0f9d58;">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Ampliaciones Voluntarias</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Objetivos -->
+        <section id="objetivos">
+            <h2>🎯 Objetivos y Metas</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <div class="feature-title">Visualización de Mapa</div>
+                    <div class="feature-desc">Mapa interactivo a pantalla completa centrado en la ubicación actual del usuario usando OpenStreetMap.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎬</div>
+                    <div class="feature-title">Grabación de Rutas</div>
+                    <div class="feature-desc">Control completo del ciclo de grabación: iniciar, pausar, reanudar y detener con guardado automático.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <div class="feature-title">Guardado Automático</div>
+                    <div class="feature-desc">Registro de ubicación GPS cada 10 segundos durante la grabación sin intervención del usuario.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <div class="feature-title">Waypoints con Foto</div>
+                    <div class="feature-desc">Marcar puntos destacados con descripción personalizada y fotografía opcional desde la cámara.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Métricas en Tiempo Real</div>
+                    <div class="feature-desc">Cálculo y visualización continua de distancia, tiempo transcurrido y velocidad media.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <div class="feature-title">Persistencia Local</div>
+                    <div class="feature-desc">Almacenamiento robusto con Room Database y visualización con polilíneas diferenciadas.</div>
+                </div>
+
+                <div class="feature-card" style="border: 2px solid #4285F4;">
+                    <div class="feature-icon">🔗</div>
+                    <div class="feature-title">Exportación GPX (Ampliación Voluntaria)</div>
+                    <div class="feature-desc">Compartir rutas en formato GPX estándar con aplicaciones como WhatsApp, Email o Drive.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arquitectura -->
+        <section id="arquitectura">
+            <h2>🏗️ Arquitectura</h2>
+
+            <h3>Patrón MVVM (Model-View-ViewModel)</h3>
+            <p>La aplicación sigue el patrón arquitectónico MVVM recomendado por Google para desarrollo Android moderno, garantizando:</p>
+            <ul>
+                <li>✓ Separación clara de responsabilidades</li>
+                <li>✓ Testabilidad de la lógica de negocio</li>
+                <li>✓ Reactividad mediante StateFlow</li>
+                <li>✓ Ciclo de vida automático gestionado por ViewModels</li>
+            </ul>
+
+            <div class="diagram">
+┌──────────────────────────────────────────────────────────┐
+│                    ARQUITECTURA MVVM                     │
+├──────────────────────────────────────────────────────────┤
+│                                                          │
+│  VIEW LAYER                                              │
+│  ┌────────────────────────────────────────────────────┐ │
+│  │  MainActivity (Jetpack Compose)                    │ │
+│  │  ├─ RutaPersonalApp()                              │ │
+│  │  ├─ MapaUbicacion()                                │ │
+│  │  └─ WaypointItem()                                 │ │
+│  └────────────────────────────────────────────────────┘ │
+│         │                                                │
+│         │ observes StateFlow                            │
+│         ▼                                                │
+│  VIEWMODEL LAYER                                         │
+│  ┌────────────────────────────────────────────────────┐ │
+│  │  RutaGrabacionViewModel                            │ │
+│  │  ├─ estado: StateFlow<EstadoGrabacion>             │ │
+│  │  ├─ metrics: StateFlow<MetricsUiState>             │ │
+│  │  ├─ rutasGuardadas: StateFlow<List<Ruta>>          │ │
+│  │  └─ waypoints: StateFlow<List<Waypoint>>           │ │
+│  │                                                     │ │
+│  │  UbicacionViewModel                                │ │
+│  │  └─ ubicacion: StateFlow<Ubicacion?>               │ │
+│  │                                                     │ │
+│  │  SensorViewModel                                   │ │
+│  └────────────────────────────────────────────────────┘ │
+│         │                                                │
+│         │ calls                                          │
+│         ▼                                                │
+│  REPOSITORY LAYER                                        │
+│  ┌────────────────────────────────────────────────────┐ │
+│  │  RutaRepository                                    │ │
+│  │  PuntoRutaRepository                               │ │
+│  │  WaypointRepository                                │ │
+│  └────────────────────────────────────────────────────┘ │
+│         │                                                │
+│         │ uses                                           │
+│         ▼                                                │
+│  DATA LAYER                                              │
+│  ┌────────────────────────────────────────────────────┐ │
+│  │  AppDatabase (Room)                                │ │
+│  │  ├─ RutaDao                                        │ │
+│  │  ├─ PuntoRutaDao                                   │ │
+│  │  └─ WaypointDao                                    │ │
+│  │                                                     │ │
+│  │  SQLite Database                                   │ │
+│  └────────────────────────────────────────────────────┘ │
+│                                                          │
+└──────────────────────────────────────────────────────────┘
+            </div>
+
+            <h3>Capas de la Aplicación</h3>
+
+            <div class="card">
+                <h4>🎨 Capa de Presentación (UI)</h4>
+                <p><strong>Tecnología:</strong> Jetpack Compose</p>
+                <ul>
+                    <li><code>MainActivity</code>: Activity única con navegación por pestañas</li>
+                    <li><code>MapaUbicacion</code>: Composable del mapa con AndroidView</li>
+                    <li>Diálogos modales para: guardar ruta, añadir waypoint, ver waypoints, confirmar borrado</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>🧠 Capa de ViewModel</h4>
+                <p><strong>Patrón:</strong> AndroidViewModel + StateFlow</p>
+                <ul>
+                    <li><code>RutaGrabacionViewModel</code>: Máquina de estados de grabación, métricas, persistencia</li>
+                    <li><code>UbicacionViewModel</code>: Wrapper de FusedLocationProviderClient</li>
+                    <li><code>SensorViewModel</code>: Gestión de sensores del dispositivo</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>🗄️ Capa de Datos</h4>
+                <p><strong>ORM:</strong> Room Database</p>
+                <ul>
+                    <li><strong>DAOs:</strong> Interfaces con queries SQL anotadas</li>
+                    <li><strong>Repositorios:</strong> Abstracción sobre DAOs, única fuente de verdad</li>
+                    <li><strong>Database:</strong> Singleton thread-safe con lazy initialization</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Modelo de Datos -->
+        <section id="modelo-datos">
+            <h2>📊 Modelo de Datos</h2>
+
+            <h3>Esquema de Base de Datos</h3>
+
+            <div class="diagram">
+╔═══════════════════════════════════════════════════════════╗
+║                    TABLA: RUTA                            ║
+╠═══════════════════════════════════════════════════════════╣
+║  id (LONG) PRIMARY KEY                                    ║
+║  nombre (TEXT)                                            ║
+║  distancia (REAL) - metros recorridos                     ║
+║  duracion (INTEGER) - milisegundos transcurridos          ║
+║  velocidadMedia (REAL) - km/h calculada                   ║
+╚═══════════════════════════════════════════════════════════╝
+         │
+         │ 1:N
+         ├────────────────────────┬─────────────────────┐
+         ▼                        ▼                     │
+╔═══════════════════╗   ╔═══════════════════════════╗   │
+║  PUNTO_RUTA       ║   ║      WAYPOINT             ║   │
+╠═══════════════════╣   ╠═══════════════════════════╣   │
+║  id (LONG) PK     ║   ║  id (LONG) PK             ║   │
+║  rutaId (LONG) FK ║   ║  rutaId (LONG) FK         ║   │
+║  lat (REAL)       ║   ║  lat (REAL)               ║   │
+║  lng (REAL)       ║   ║  lng (REAL)               ║   │
+║  timestamp (LONG) ║   ║  descripcion (TEXT)       ║   │
+╚═══════════════════╝   ║  fotoPath (TEXT) NULL     ║   │
+                        ╚═══════════════════════════╝   │
+                                                         │
+          CASCADE DELETE ◄───────────────────────────────┘
+            </div>
+
+            <h3>Entidades Detalladas</h3>
+
+            <div class="card">
+                <h4>🛤️ Ruta</h4>
+                <table>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                    <tr>
+                        <td><code>id</code></td>
+                        <td>Long</td>
+                        <td>Clave primaria, timestamp de creación</td>
+                    </tr>
+                    <tr>
+                        <td><code>nombre</code></td>
+                        <td>String</td>
+                        <td>Nombre personalizado o por defecto (RUTA_DD/MM/YY_HH:MM:SS)</td>
+                    </tr>
+                    <tr>
+                        <td><code>distancia</code></td>
+                        <td>Double</td>
+                        <td>Distancia total en metros calculada con Haversine</td>
+                    </tr>
+                    <tr>
+                        <td><code>duracion</code></td>
+                        <td>Long</td>
+                        <td>Duración total en milisegundos (excluyendo pausas)</td>
+                    </tr>
+                    <tr>
+                        <td><code>velocidadMedia</code></td>
+                        <td>Double</td>
+                        <td>Velocidad media en km/h (distancia / tiempo)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h4>📍 PuntoRuta</h4>
+                <table>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                    <tr>
+                        <td><code>id</code></td>
+                        <td>Long</td>
+                        <td>Clave primaria, timestamp de captura</td>
+                    </tr>
+                    <tr>
+                        <td><code>rutaId</code></td>
+                        <td>Long (FK)</td>
+                        <td>Referencia a la ruta padre</td>
+                    </tr>
+                    <tr>
+                        <td><code>lat</code></td>
+                        <td>Double</td>
+                        <td>Latitud GPS (grados decimales)</td>
+                    </tr>
+                    <tr>
+                        <td><code>lng</code></td>
+                        <td>Double</td>
+                        <td>Longitud GPS (grados decimales)</td>
+                    </tr>
+                    <tr>
+                        <td><code>timestamp</code></td>
+                        <td>Long</td>
+                        <td>Momento de captura en milisegundos</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 12px; color: var(--geist-secondary); font-size: 14px;">
+                    ℹ️ Se generan automáticamente cada 10 segundos durante la grabación
+                </p>
+            </div>
+
+            <div class="card">
+                <h4>🏔️ Waypoint</h4>
+                <table>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                    <tr>
+                        <td><code>id</code></td>
+                        <td>Long</td>
+                        <td>Clave primaria</td>
+                    </tr>
+                    <tr>
+                        <td><code>rutaId</code></td>
+                        <td>Long (FK)</td>
+                        <td>Referencia a la ruta padre</td>
+                    </tr>
+                    <tr>
+                        <td><code>lat</code></td>
+                        <td>Double</td>
+                        <td>Latitud GPS del waypoint</td>
+                    </tr>
+                    <tr>
+                        <td><code>lng</code></td>
+                        <td>Double</td>
+                        <td>Longitud GPS del waypoint</td>
+                    </tr>
+                    <tr>
+                        <td><code>descripcion</code></td>
+                        <td>String</td>
+                        <td>Descripción textual del punto de interés</td>
+                    </tr>
+                    <tr>
+                        <td><code>fotoPath</code></td>
+                        <td>String?</td>
+                        <td>Ruta absoluta de la fotografía (nullable)</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 12px; color: var(--geist-secondary); font-size: 14px;">
+                    ℹ️ Creados manualmente por el usuario durante la grabación
+                </p>
+            </div>
+        </section>
+
+        <!-- Funcionalidades -->
+        <section id="funcionalidades">
+            <h2>⚙️ Funcionalidades Detalladas</h2>
+
+            <h3>1. Grabación de Rutas</h3>
+
+            <div class="flow-diagram">
+                <div class="flow-box">DETENIDA</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box" style="border-color: var(--geist-success);">GRABANDO</div>
+                <div class="flow-arrow">⇄</div>
+                <div class="flow-box">PAUSADA</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">DETENIDA</div>
+            </div>
+
+            <div class="card">
+                <h4>Flujo de Grabación</h4>
+                <ol>
+                    <li><strong>Iniciar:</strong> Crea entidad Ruta vacía, inicia timers, guarda primer punto GPS</li>
+                    <li><strong>Grabando:</strong>
+                        <ul>
+                            <li>Timer de guardado: cada 10s guarda PuntoRuta</li>
+                            <li>Ticker de UI: cada 1s actualiza métricas en pantalla</li>
+                            <li>Cálculo incremental de distancia con fórmula Haversine</li>
+                        </ul>
+                    </li>
+                    <li><strong>Pausar:</strong> Detiene timers, preserva tiempo acumulado</li>
+                    <li><strong>Reanudar:</strong> Reinicia timers desde el tiempo acumulado</li>
+                    <li><strong>Detener:</strong>
+                        <ul>
+                            <li><strong>Guardar:</strong> Muestra diálogo de nombre, actualiza Ruta con métricas finales</li>
+                            <li><strong>Descartar:</strong> Elimina Ruta, PuntoRuta y Waypoint asociados</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <h3>2. Waypoints (Puntos de Interés)</h3>
+
+            <div class="card">
+                <h4>Creación de Waypoint</h4>
+                <ol>
+                    <li>Durante grabación, tap en FAB "➕" (esquina inferior izquierda)</li>
+                    <li>Se abre diálogo con:
+                        <ul>
+                            <li>Campo de texto para descripción (obligatorio)</li>
+                            <li>Botón de cámara para capturar foto (opcional)</li>
+                        </ul>
+                    </li>
+                    <li>Al confirmar:
+                        <ul>
+                            <li>Se guarda Waypoint con ubicación actual</li>
+                            <li>Aparece marcador rojo en el mapa</li>
+                            <li>Foto se almacena en <code>Pictures/</code> del almacenamiento externo</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h4>Visualización de Waypoints</h4>
+                <p>Al seleccionar una ruta guardada, el panel inferior muestra botón "Waypoints" que abre un diálogo con:</p>
+                <ul>
+                    <li>Lista scrollable de todos los waypoints de la ruta</li>
+                    <li>Cada item muestra descripción y foto (si existe)</li>
+                    <li>Imágenes cargadas desde disco con <code>BitmapFactory</code></li>
+                </ul>
+            </div>
+
+            <h3>3. Cálculo de Métricas</h3>
+
+            <div class="card">
+                <h4>Algoritmos Implementados</h4>
+
+                <p><strong>Distancia:</strong> Fórmula Haversine</p>
+                <pre><code>Location.distanceBetween(lat1, lng1, lat2, lng2, results)
+distanciaTotal += results[0] // metros</code></pre>
+
+                <p><strong>Tiempo:</strong> SystemClock.elapsedRealtime()</p>
+                <pre><code>duracionMs = elapsedWhenPausedMs +
+             (SystemClock.elapsedRealtime() - startElapsedMs)</code></pre>
+
+                <p><strong>Velocidad Media:</strong></p>
+                <pre><code>velocidadKmH = (distanciaM / 1000.0) / (duracionMs / 3_600_000.0)</code></pre>
+            </div>
+
+            <h3>4. Renderizado en Mapa</h3>
+
+            <div class="card">
+                <h4>Elementos Visuales</h4>
+                <table>
+                    <tr>
+                        <th>Elemento</th>
+                        <th>Representación</th>
+                        <th>Color/Icono</th>
+                    </tr>
+                    <tr>
+                        <td>Ubicación Actual</td>
+                        <td>Marcador personalizado</td>
+                        <td>Icono estilo Google Maps (azul)</td>
+                    </tr>
+                    <tr>
+                        <td>Ruta Grabada</td>
+                        <td>Polyline</td>
+                        <td>Azul, grosor 6px</td>
+                    </tr>
+                    <tr>
+                        <td>Waypoints Activos</td>
+                        <td>Marcador</td>
+                        <td>ic_menu_mylocation</td>
+                    </tr>
+                    <tr>
+                        <td>Waypoints de Ruta Guardada</td>
+                        <td>Marcador</td>
+                        <td>presence_busy (rojo)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>5. Exportación y Compartir GPX (Ampliación Voluntaria)</h3>
+
+            <div class="card" style="border-left: 4px solid #4285F4;">
+                <h4>✨ Funcionalidad Adicional Implementada</h4>
+                <p>Se ha implementado como <strong>ampliación voluntaria</strong> la capacidad de exportar y compartir rutas en formato GPX estándar.</p>
+
+                <p><strong>Características implementadas:</strong></p>
+                <ul>
+                    <li>Generación de archivos GPX 1.1 estándar</li>
+                    <li>Inclusión de todos los puntos GPS de la ruta (&lt;trkpt&gt;)</li>
+                    <li>Inclusión de waypoints con descripciones (&lt;wpt&gt;)</li>
+                    <li>Timestamps ISO 8601 para cada punto</li>
+                    <li>Compartir mediante Intent de Android (WhatsApp, Email, Drive, etc.)</li>
+                    <li>Icono de compartir en cada tarjeta de ruta guardada</li>
+                </ul>
+
+                <h4>Formato GPX Generado</h4>
+                <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;gpx version="1.1" creator="Mi Ruta Personal 2"&gt;
+  &lt;metadata&gt;
+    &lt;name&gt;Ruta Montaña&lt;/name&gt;
+    &lt;time&gt;2026-02-19T14:30:25Z&lt;/time&gt;
+  &lt;/metadata&gt;
+
+  &lt;!-- Waypoints --&gt;
+  &lt;wpt lat="40.4168" lon="-3.7038"&gt;
+    &lt;name&gt;Mirador espectacular&lt;/name&gt;
+    &lt;desc&gt;Foto: /storage/.../waypoint_123.jpg&lt;/desc&gt;
+  &lt;/wpt&gt;
+
+  &lt;!-- Track completo --&gt;
+  &lt;trk&gt;
+    &lt;name&gt;Ruta Montaña&lt;/name&gt;
+    &lt;trkseg&gt;
+      &lt;trkpt lat="40.4168" lon="-3.7038"&gt;
+        &lt;time&gt;2026-02-19T14:30:25Z&lt;/time&gt;
+      &lt;/trkpt&gt;
+      &lt;!-- más puntos... --&gt;
+    &lt;/trkseg&gt;
+  &lt;/trk&gt;
+&lt;/gpx&gt;</code></pre>
+
+                <h4>Implementación Técnica</h4>
+                <p><strong>1. Exportación a GPX:</strong></p>
+                <pre><code>fun exportarRutaAGpx(ruta: Ruta, puntos: List&lt;PuntoRuta&gt;,
+                     waypoints: List&lt;Waypoint&gt;): File? {
+    val archivo = File(getExternalFilesDir(null), "ruta_\${ruta.id}.gpx")
+
+    val gpxContent = buildString {
+        appendLine("&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;")
+        appendLine("&lt;gpx version=\"1.1\" creator=\"Mi Ruta Personal 2\"&gt;")
+        // ... generar XML completo
+    }
+
+    archivo.writeText(gpxContent)
+    return archivo
+}</code></pre>
+
+                <p><strong>2. Intent de Compartir:</strong></p>
+                <pre><code>val shareIntent = Intent().apply {
+    action = Intent.ACTION_SEND
+    type = "application/gpx+xml"
+    putExtra(Intent.EXTRA_STREAM, uri)
+    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+}
+
+context.startActivity(Intent.createChooser(shareIntent, "Compartir archivo GPX"))</code></pre>
+
+                <p><strong>3. Configuración FileProvider:</strong></p>
+                <pre><code>&lt;!-- file_provider_paths.xml --&gt;
+&lt;paths&gt;
+    &lt;external-files-path name="gpx_files" path="." /&gt;
+&lt;/paths&gt;</code></pre>
+
+                <h4>Compatibilidad</h4>
+                <p>Los archivos GPX generados son compatibles con:</p>
+                <ul>
+                    <li>✓ Wikiloc</li>
+                    <li>✓ Strava</li>
+                    <li>✓ Komoot</li>
+                    <li>✓ Google Earth</li>
+                    <li>✓ OsmAnd</li>
+                    <li>✓ Garmin Connect</li>
+                    <li>✓ Cualquier app que soporte GPX 1.1</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Decisiones Técnicas -->
+        <section id="decisiones">
+            <h2>🔧 Decisiones Técnicas</h2>
+
+            <h3>Arquitectura y Patrones</h3>
+
+            <div class="card">
+                <h4>1. MVVM con StateFlow</h4>
+                <p><strong>Decisión:</strong> Usar MVVM en lugar de MVI o MVP</p>
+                <p><strong>Razones:</strong></p>
+                <ul>
+                    <li>Patrón oficial recomendado por Google para Android</li>
+                    <li>StateFlow proporciona reactividad tipo-segura</li>
+                    <li>Separación clara entre lógica de negocio y UI</li>
+                    <li>Compatible nativamente con Jetpack Compose</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>2. Room Database en Lugar de DataStore</h4>
+                <p><strong>Decisión:</strong> Persistencia relacional con Room</p>
+                <p><strong>Razones:</strong></p>
+                <ul>
+                    <li>Relaciones complejas entre entidades (Ruta 1:N PuntoRuta/Waypoint)</li>
+                    <li>Consultas eficientes con índices y foreign keys</li>
+                    <li>Migraciones controladas de esquema</li>
+                    <li>Flow reactivo de datos sin polling</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>3. OSMDroid vs Google Maps</h4>
+                <p><strong>Decisión:</strong> OpenStreetMap con OSMDroid</p>
+                <p><strong>Razones:</strong></p>
+                <ul>
+                    <li>✓ Código abierto, sin límites de API</li>
+                    <li>✓ No requiere API Key</li>
+                    <li>✓ Soporte offline con cache de tiles</li>
+                    <li>✓ Sin costos por uso</li>
+                    <li>✗ Menos funciones que Google Maps SDK</li>
+                </ul>
+            </div>
+
+            <h3>Gestión de Concurrencia</h3>
+
+            <div class="card">
+                <h4>4. Coroutines para Operaciones Asíncronas</h4>
+                <p><strong>Decisión:</strong> Kotlin Coroutines + viewModelScope</p>
+                <p><strong>Implementación:</strong></p>
+                <ul>
+                    <li><strong>timerJob:</strong> Guardado de puntos GPS cada 10s</li>
+                    <li><strong>tickerJob:</strong> Actualización de métricas cada 1s</li>
+                    <li><strong>waypointJob:</strong> Observación reactiva de waypoints</li>
+                    <li><strong>rutaPuntosJob:</strong> Carga de puntos de ruta seleccionada</li>
+                </ul>
+                <p><strong>Ventajas:</strong></p>
+                <ul>
+                    <li>Cancelación automática al destruir ViewModel</li>
+                    <li>Código secuencial legible (no callbacks)</li>
+                    <li>Manejo estructurado de excepciones</li>
+                </ul>
+            </div>
+
+            <h3>Componentes UI</h3>
+
+            <div class="card">
+                <h4>5. Jetpack Compose (Declarative UI)</h4>
+                <p><strong>Decisión:</strong> 100% Compose, sin XML layouts</p>
+                <p><strong>Razones:</strong></p>
+                <ul>
+                    <li>Menos código boilerplate que Views tradicionales</li>
+                    <li>Recomposición inteligente (solo cambia lo necesario)</li>
+                    <li>Mejor integración con StateFlow</li>
+                    <li>Previews en tiempo real en Android Studio</li>
+                </ul>
+                <p><strong>Desafío:</strong> Integrar MapView (View tradicional) en Compose</p>
+                <p><strong>Solución:</strong> <code>AndroidView { MapView(context) }</code> con <code>remember</code></p>
+            </div>
+
+            <div class="card">
+                <h4>6. Navegación por Pestañas</h4>
+                <p><strong>Decisión:</strong> NavigationBar (Material 3) sin Navigation Component</p>
+                <p><strong>Razones:</strong></p>
+                <ul>
+                    <li>Solo 3 pantallas principales, navegación simple</li>
+                    <li>Estado compartido entre pestañas (ViewModel compartido)</li>
+                    <li>Evita complejidad innecesaria de NavHost</li>
+                </ul>
+            </div>
+
+            <h3>Almacenamiento de Fotos</h3>
+
+            <div class="card">
+                <h4>7. FileProvider + External Storage</h4>
+                <p><strong>Decisión:</strong> Guardar fotos en <code>getExternalFilesDir(PICTURES)</code></p>
+                <p><strong>Razones:</strong></p>
+                <ul>
+                    <li>No requiere permiso WRITE_EXTERNAL_STORAGE en Android 10+</li>
+                    <li>Automáticamente eliminado al desinstalar la app</li>
+                    <li>FileProvider permite URIs seguros para la cámara</li>
+                </ul>
+                <p><strong>Configuración:</strong></p>
+                <pre><code>authorities="${applicationId}.fileprovider"
+paths: external-files-path/Pictures/</code></pre>
+            </div>
+
+            <h3>Precisión de Ubicación</h3>
+
+            <div class="card">
+                <h4>8. FusedLocationProviderClient</h4>
+                <p><strong>Decisión:</strong> API de Google Play Services</p>
+                <p><strong>Razones:</strong></p>
+                <ul>
+                    <li>Mejor precisión que LocationManager</li>
+                    <li>Optimización automática de batería</li>
+                    <li>Fusión de múltiples fuentes (GPS, WiFi, celular)</li>
+                    <li>API moderna y mantenida</li>
+                </ul>
+            </div>
+
+            <h3>Ampliaciones Voluntarias Implementadas</h3>
+
+            <div class="card" style="border-left: 4px solid #0f9d58;">
+                <h4>9. Exportación y Compartir Rutas en Formato GPX</h4>
+                <p><strong>Decisión:</strong> Implementar exportación GPX 1.1 con compartir nativo de Android</p>
+                <p><strong>Motivación:</strong> Ampliación voluntaria para aumentar la utilidad de la aplicación</p>
+                <p><strong>Implementación elegida:</strong></p>
+                <ul>
+                    <li><strong>Formato:</strong> GPX 1.1 (estándar de la industria)</li>
+                    <li><strong>Generación:</strong> Construcción manual del XML con buildString</li>
+                    <li><strong>Almacenamiento:</strong> getExternalFilesDir(null) - no requiere permisos adicionales</li>
+                    <li><strong>Compartir:</strong> Intent.ACTION_SEND con FileProvider</li>
+                    <li><strong>MIME Type:</strong> "application/gpx+xml" para compatibilidad</li>
+                </ul>
+                <p><strong>Ventajas de esta implementación:</strong></p>
+                <ul>
+                    <li>✓ Sin dependencias externas (100% código propio)</li>
+                    <li>✓ Compatible con todas las apps de GPS populares</li>
+                    <li>✓ Integración nativa con el selector de compartir de Android</li>
+                    <li>✓ Incluye waypoints con descripciones y referencias a fotos</li>
+                    <li>✓ Timestamps precisos para análisis temporal</li>
+                    <li>✓ No requiere permisos adicionales de almacenamiento</li>
+                </ul>
+                <p><strong>Alternativas descartadas:</strong></p>
+                <ul>
+                    <li>Librerías de terceros (gpx-parser, etc.) - Innecesario para el caso de uso</li>
+                    <li>Formato KML - Menos estándar en apps de senderismo</li>
+                    <li>JSON personalizado - No compatible con apps existentes</li>
+                </ul>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #0f9d58;">
+                <h4>10. Icono de Ubicación Personalizado Estilo Google Maps</h4>
+                <p><strong>Decisión:</strong> Crear drawable vectorial personalizado para ubicación actual</p>
+                <p><strong>Razones:</strong></p>
+                <ul>
+                    <li>Mejora la experiencia de usuario con diseño moderno</li>
+                    <li>Vector drawable escalable sin pérdida de calidad</li>
+                    <li>Diseño de círculos concéntricos similar a Google Maps</li>
+                    <li>Colores Material Design (#4285F4, #1A73E8)</li>
+                </ul>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #0f9d58;">
+                <h4>11. Actualización de Ubicación en Tiempo Real</h4>
+                <p><strong>Decisión:</strong> Separar frecuencia de visualización (2s) y guardado (10s)</p>
+                <p><strong>Razones:</strong></p>
+                <ul>
+                    <li>Visualización fluida en el mapa durante la grabación</li>
+                    <li>Guardado cada 10s evita saturar la base de datos</li>
+                    <li>Mejor experiencia de usuario sin impacto en rendimiento</li>
+                </ul>
+                <p><strong>Implementación:</strong></p>
+                <pre><code>LaunchedEffect(estadoGrabacion) {
+    if (estadoGrabacion == EstadoGrabacion.GRABANDO) {
+        while (isActive) {
+            ubicacionVm.obtenerUbicacionActual()
+            delay(2_000L) // Actualizar mapa cada 2s
+        }
+    }
+}
+
+// En ViewModel: guardar en BD cada 10s
+timerJob = viewModelScope.launch {
+    while (true) {
+        delay(10_000L)
+        // Guardar punto en Room
+    }
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Dificultades -->
+        <section id="dificultades">
+            <h2>🚧 Dificultades Encontradas</h2>
+
+            <h3>Problemas Resueltos</h3>
+
+            <div class="card" style="border-left: 4px solid var(--geist-success);">
+                <h4>1. Iconos de Material Icons No Disponibles</h4>
+                <p><strong>Problema:</strong> <code>Icons.Filled.Map</code>, <code>Icons.Filled.Route</code>, <code>Icons.Filled.MyLocation</code>, <code>Icons.Filled.AddLocation</code> no existían en la versión incluida de Material Icons.</p>
+                <p><strong>Síntoma:</strong> "Unresolved reference" en tiempo de compilación.</p>
+                <p><strong>Solución:</strong></p>
+                <ul>
+                    <li>Investigar iconos disponibles en <code>androidx.compose.material.icons</code></li>
+                    <li>Sustituir por equivalentes funcionales:
+                        <ul>
+                            <li><code>Map</code> → <code>LocationOn</code></li>
+                            <li><code>Route</code> → <code>AutoMirrored.Filled.List</code></li>
+                            <li><code>MyLocation</code> → <code>LocationOn</code></li>
+                            <li><code>AddLocation</code> → <code>Add</code></li>
+                        </ul>
+                    </li>
+                </ul>
+                <p><strong>Lección aprendida:</strong> Verificar disponibilidad de recursos en la documentación oficial antes de usarlos.</p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--geist-success);">
+                <h4>2. Cronómetro Saltando de 0 a 10 Segundos</h4>
+                <p><strong>Problema:</strong> El temporizador visible para el usuario saltaba de 00:00:00 a 00:00:10 sin mostrar valores intermedios.</p>
+                <p><strong>Causa raíz:</strong> Solo se actualizaba <code>MetricsUiState</code> cada 10 segundos (sincronizado con guardado GPS).</p>
+                <p><strong>Solución:</strong></p>
+                <ul>
+                    <li>Separar lógica de guardado y UI:
+                        <ul>
+                            <li><code>timerJob</code>: guarda puntos GPS cada 10s</li>
+                            <li><code>tickerJob</code>: actualiza métricas cada 1s (solo para UI)</li>
+                        </ul>
+                    </li>
+                    <li>Ambos coroutines calculan desde <code>SystemClock.elapsedRealtime()</code></li>
+                </ul>
+                <p><strong>Resultado:</strong> Cronómetro fluido en tiempo real sin impactar en frecuencia de guardado.</p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--geist-success);">
+                <h4>3. MapView Recreándose en Cada Recomposición</h4>
+                <p><strong>Problema:</strong> El mapa parpadeaba y perdía estado (zoom, centro) en cada recomposición de Compose.</p>
+                <p><strong>Causa raíz:</strong> AndroidView creaba nueva instancia de MapView en cada recomposición.</p>
+                <p><strong>Solución:</strong></p>
+                <pre><code>val mapView = remember {
+    MapView(context).apply {
+        // configuración inicial
+    }
+}</code></pre>
+                <p><strong>Actualización reactiva:</strong></p>
+                <pre><code>LaunchedEffect(ubicacionActual, waypoints, rutaPuntos) {
+    mapView.overlays.clear()
+    // redibujar overlays
+    mapView.invalidate()
+}</code></pre>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--geist-success);">
+                <h4>4. FileUriExposedException al Capturar Foto</h4>
+                <p><strong>Problema:</strong> Crash al lanzar cámara con <code>file://</code> URI en Android 7+.</p>
+                <p><strong>Causa:</strong> Android prohíbe compartir URIs de archivo directamente por seguridad.</p>
+                <p><strong>Solución completa:</strong></p>
+                <ol>
+                    <li>Declarar FileProvider en AndroidManifest:
+                        <pre><code>&lt;provider
+    android:name="androidx.core.content.FileProvider"
+    android:authorities="${applicationId}.fileprovider"
+    android:exported="false"
+    android:grantUriPermissions="true"&gt;
+    &lt;meta-data
+        android:name="android.support.FILE_PROVIDER_PATHS"
+        android:resource="@xml/file_provider_paths" /&gt;
+&lt;/provider&gt;</code></pre>
+                    </li>
+                    <li>Definir rutas permitidas en <code>res/xml/file_provider_paths.xml</code></li>
+                    <li>Obtener URI seguro:
+                        <pre><code>val uri = FileProvider.getUriForFile(
+    context,
+    "${context.packageName}.fileprovider",
+    archivo
+)
+takePictureLauncher.launch(uri)</code></pre>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--geist-success);">
+                <h4>5. Sobrecarga de Marcadores en el Mapa</h4>
+                <p><strong>Problema:</strong> Mostrar cientos de marcadores de PuntoRuta hacía el mapa ilegible y lento.</p>
+                <p><strong>Impacto:</strong></p>
+                <ul>
+                    <li>Rendimiento degradado (lag al hacer zoom/pan)</li>
+                    <li>Marcadores superpuestos imposibles de distinguir</li>
+                    <li>Consumo excesivo de memoria</li>
+                </ul>
+                <p><strong>Solución:</strong></p>
+                <ul>
+                    <li>Renderizar PuntoRuta como <code>Polyline</code> continua (línea azul)</li>
+                    <li>Solo Waypoints se muestran como marcadores individuales</li>
+                    <li>Diferenciar con colores: azul (ruta) vs rojo (waypoints)</li>
+                </ul>
+                <p><strong>Código:</strong></p>
+                <pre><code>val polyline = Polyline(mapView)
+polyline.setPoints(rutaPuntos.map { GeoPoint(it.lat, it.lng) })
+polyline.outlinePaint.color = Color.BLUE
+polyline.outlinePaint.strokeWidth = 6f
+mapView.overlays.add(polyline)</code></pre>
+            </div>
+
+            <h3>Problemas Parcialmente Resueltos</h3>
+
+            <div class="card" style="border-left: 4px solid #ff9800;">
+                <h4>6. Logs Infinitos del Sistema (MIUI/MediaTek)</h4>
+                <p><strong>Problema:</strong> Logcat saturado con logs de <code>MiSensorServiceImpl</code> y <code>AudioALSACaptureDataProvider</code>.</p>
+                <p><strong>Causa:</strong> Logs del sistema operativo (MIUI en dispositivos Xiaomi con SoC MediaTek), no de la aplicación.</p>
+                <p><strong>Mitigación:</strong></p>
+                <ul>
+                    <li>Filtrar Logcat por tag de la app: <code>adb logcat -s MiRutaPersonal2</code></li>
+                    <li>Usar filtros de Android Studio Logcat</li>
+                    <li>No afecta funcionalidad de la app</li>
+                </ul>
+                <p><strong>Estado:</strong> No se puede resolver desde la app (es del sistema)</p>
+            </div>
+
+            <h3>Limitaciones Conocidas</h3>
+
+            <div class="card" style="border-left: 4px solid var(--geist-border);">
+                <h4>Limitaciones Actuales</h4>
+                <ul>
+                    <li><strong>Grabación solo en primer plano:</strong> Si se minimiza la app, la grabación se detiene (no hay Foreground Service)</li>
+                    <li><strong>Sin mapas offline:</strong> Requiere conexión para descargar tiles (aunque OSMDroid tiene cache)</li>
+                    <li><strong>Precisión GPS dependiente:</strong> Varía según dispositivo y condiciones (edificios, interior)</li>
+                    <li><strong>Sin importación GPX:</strong> No se pueden importar rutas externas (solo exportación)</li>
+                    <li><strong>Nombres con caracteres especiales:</strong> El formato de fecha incluye "/" que puede causar problemas en algunos sistemas de archivos</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Mejoras Futuras -->
+        <section id="mejoras">
+            <h2>🚀 Mejoras Futuras</h2>
+
+            <h3>Prioridad Alta (Esenciales)</h3>
+
+            <div class="card">
+                <h4>1. Servicio en Segundo Plano</h4>
+                <p><strong>Objetivo:</strong> Continuar grabación cuando la app está minimizada</p>
+                <p><strong>Implementación propuesta:</strong></p>
+                <ul>
+                    <li>Foreground Service con notificación persistente</li>
+                    <li>Mostrar métricas en tiempo real en la notificación</li>
+                    <li>Botones de control (pausa/detener) en la notificación</li>
+                    <li>Wake Lock parcial para evitar suspensión del sistema</li>
+                </ul>
+                <p><strong>Complejidad:</strong> Media | <strong>Impacto:</strong> Alto</p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #0f9d58; background-color: rgba(15, 157, 88, 0.1);">
+                <h4>✅ 2. Exportación/Importación GPX - IMPLEMENTADO</h4>
+                <p><strong>Estado:</strong> <span style="color: #0f9d58; font-weight: bold;">✓ COMPLETADO COMO AMPLIACIÓN VOLUNTARIA</span></p>
+                <p><strong>Funciones implementadas:</strong></p>
+                <ul>
+                    <li>✓ Exportar ruta a formato GPX estándar 1.1</li>
+                    <li>✓ Incluir waypoints como &lt;wpt&gt;</li>
+                    <li>✓ Compartir archivo por email/WhatsApp/Drive</li>
+                    <li>✓ Timestamps ISO 8601 en cada punto</li>
+                    <li>✓ FileProvider configurado correctamente</li>
+                    <li>✓ Intent de compartir con tipo MIME adecuado</li>
+                </ul>
+                <p><strong>Funcionalidad pendiente:</strong></p>
+                <ul>
+                    <li>⏳ Importar rutas GPX externas</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>3. Configuración del Intervalo de Guardado</h4>
+                <p><strong>Objetivo:</strong> Permitir al usuario ajustar frecuencia de guardado GPS</p>
+                <p><strong>Opciones propuestas:</strong> 5s, 10s (actual), 30s, 1 min</p>
+                <p><strong>Implementación:</strong></p>
+                <ul>
+                    <li>Preferencias en DataStore o SharedPreferences</li>
+                    <li>UI de configuración en pantalla Ajustes</li>
+                    <li>Menor intervalo = mayor precisión pero más batería</li>
+                </ul>
+                <p><strong>Complejidad:</strong> Baja | <strong>Impacto:</strong> Medio</p>
+            </div>
+
+            <h3>Prioridad Media (Valor Añadido)</h3>
+
+            <div class="card">
+                <h4>4. Gráfico de Elevación</h4>
+                <p><strong>Objetivo:</strong> Mostrar perfil altimétrico de la ruta</p>
+                <p><strong>Requisitos:</strong></p>
+                <ul>
+                    <li>API externa de elevación (Google Elevation API o Open-Elevation)</li>
+                    <li>Librería de gráficos (MPAndroidChart o Compose Charts)</li>
+                    <li>Cálculo de desnivel acumulado positivo/negativo</li>
+                </ul>
+                <p><strong>Complejidad:</strong> Alta | <strong>Impacto:</strong> Medio</p>
+            </div>
+
+            <div class="card">
+                <h4>5. Gestión Avanzada de Waypoints</h4>
+                <p><strong>Funciones propuestas:</strong></p>
+                <ul>
+                    <li>Editar descripción y foto de waypoints existentes</li>
+                    <li>Eliminar waypoints individuales</li>
+                    <li>Galería de fotos de la ruta en modo carrusel</li>
+                    <li>Ordenar waypoints por distancia desde inicio</li>
+                    <li>Exportar solo fotos de una ruta</li>
+                </ul>
+                <p><strong>Complejidad:</strong> Media | <strong>Impacto:</strong> Medio</p>
+            </div>
+
+            <div class="card">
+                <h4>6. Sincronización en la Nube</h4>
+                <p><strong>Objetivo:</strong> Backup automático y multi-dispositivo</p>
+                <p><strong>Opciones:</strong></p>
+                <ul>
+                    <li>Firebase Firestore para rutas</li>
+                    <li>Firebase Storage para fotos</li>
+                    <li>Autenticación con Firebase Auth</li>
+                    <li>Sincronización bidireccional</li>
+                </ul>
+                <p><strong>Complejidad:</strong> Alta | <strong>Impacto:</strong> Alto</p>
+            </div>
+
+            <h3>Prioridad Baja (Nice to Have)</h3>
+
+            <div class="card">
+                <h4>7. Análisis y Estadísticas</h4>
+                <ul>
+                    <li>Detección automática de paradas (velocidad &lt; umbral)</li>
+                    <li>Comparación entre rutas similares</li>
+                    <li>Estadísticas acumuladas (total kms, tiempo, rutas grabadas)</li>
+                    <li>Récords personales (ruta más larga, más rápida)</li>
+                    <li>Gráficos de velocidad en el tiempo</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>8. Gamificación</h4>
+                <ul>
+                    <li>Sistema de logros (badges) por distancia/tiempo</li>
+                    <li>Niveles de usuario (Principiante → Explorador → Aventurero)</li>
+                    <li>Desafíos semanales automáticos</li>
+                    <li>Ranking local (sin servidor)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>9. Modo Offline Completo</h4>
+                <ul>
+                    <li>Descargar región de mapa para uso offline</li>
+                    <li>Seleccionar área rectangular o por ciudad</li>
+                    <li>Gestión de espacio de almacenamiento</li>
+                    <li>Actualización de tiles antiguos</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>10. Características Adicionales</h4>
+                <ul>
+                    <li>Widget de inicio rápido en pantalla principal</li>
+                    <li>Soporte para rutas en bicicleta con métricas específicas</li>
+                    <li>Integración con wearables (Wear OS)</li>
+                    <li>Modo oscuro personalizable</li>
+                    <li>Alertas de distancia/tiempo configurables</li>
+                    <li>Exportar a PDF con mapa y estadísticas</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Instrucciones -->
+        <section id="ejecucion">
+            <h2>📦 Instrucciones de Ejecución</h2>
+
+            <div class="alert alert-info">
+                <strong>ℹ️ Requisitos Previos</strong><br>
+                Asegúrate de tener instalado Android Studio Hedgehog (2023.1.1) o superior con JDK 11+
+            </div>
+
+            <h3>Paso 1: Preparar el Entorno</h3>
+            <div class="card">
+                <h4>Requisitos del Sistema</h4>
+                <ul>
+                    <li>✓ Android Studio Hedgehog (2023.1.1) o superior</li>
+                    <li>✓ JDK 11 o JDK 17</li>
+                    <li>✓ Android SDK con API Level 36 (Android 14)</li>
+                    <li>✓ Mínimo 4GB RAM (8GB recomendado)</li>
+                    <li>✓ 10GB espacio libre en disco</li>
+                </ul>
+            </div>
+
+            <h3>Paso 2: Abrir el Proyecto</h3>
+            <div class="card">
+                <ol>
+                    <li>Abrir Android Studio</li>
+                    <li><strong>File → Open...</strong></li>
+                    <li>Navegar a <code>G:\2DAM\PMDM\MiRutaPersonal2</code></li>
+                    <li>Seleccionar la carpeta raíz del proyecto</li>
+                    <li>Click en <strong>OK</strong></li>
+                    <li>Esperar a que Gradle sincronice (barra de progreso inferior)</li>
+                </ol>
+            </div>
+
+            <h3>Paso 3: Sincronizar Dependencias</h3>
+            <div class="card">
+                <p>Si Gradle no sincroniza automáticamente:</p>
+                <ol>
+                    <li><strong>File → Sync Project with Gradle Files</strong></li>
+                    <li>O hacer click en el icono "Sync" (🔄) en la toolbar</li>
+                </ol>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Si hay errores de sincronización:</strong><br>
+                    • Verificar conexión a Internet (descarga dependencias de Maven Central)<br>
+                    • Invalidar cache: <strong>File → Invalidate Caches → Invalidate and Restart</strong>
+                </div>
+            </div>
+
+            <h3>Paso 4: Configurar Dispositivo de Prueba</h3>
+
+            <div class="card">
+                <h4>Opción A: Dispositivo Físico (Recomendado para GPS)</h4>
+                <ol>
+                    <li><strong>Habilitar Opciones de Desarrollador:</strong>
+                        <ul>
+                            <li>Ir a <code>Configuración → Acerca del teléfono</code></li>
+                            <li>Tocar 7 veces en "Número de compilación"</li>
+                            <li>Volver atrás, entrar en "Opciones de desarrollador"</li>
+                        </ul>
+                    </li>
+                    <li><strong>Activar Depuración USB</strong></li>
+                    <li><strong>Conectar dispositivo por cable USB</strong></li>
+                    <li><strong>Aceptar autorización</strong> en el diálogo del dispositivo</li>
+                    <li><strong>Verificar:</strong> El dispositivo aparece en el desplegable de Android Studio</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h4>Opción B: Emulador Android (Para Pruebas)</h4>
+                <ol>
+                    <li><strong>Tools → Device Manager</strong></li>
+                    <li>Click en <strong>Create Device</strong></li>
+                    <li>Seleccionar hardware: <strong>Pixel 6</strong> o similar</li>
+                    <li>Seleccionar imagen del sistema:
+                        <ul>
+                            <li>Release: <strong>UpsideDownCake (API 34)</strong> o superior</li>
+                            <li>Target: <strong>Google APIs</strong> (incluye Play Services)</li>
+                        </ul>
+                    </li>
+                    <li>Configuración AVD:
+                        <ul>
+                            <li>✓ Marcar "Enable Device Frame"</li>
+                            <li><strong>Advanced Settings → Emulated Performance:</strong> Hardware - GLES 2.0</li>
+                        </ul>
+                    </li>
+                    <li>Click en <strong>Finish</strong></li>
+                    <li>Iniciar el emulador (▶️)</li>
+                </ol>
+
+                <div class="alert alert-info">
+                    <strong>💡 Simular GPS en Emulador:</strong><br>
+                    <code>⋮ (menú) → Location → Ingresar coordenadas manualmente</code><br>
+                    O usar GPX/KML de rutas pregrabadas
+                </div>
+            </div>
+
+            <h3>Paso 5: Compilar y Ejecutar</h3>
+
+            <div class="card">
+                <h4>Desde Android Studio (GUI)</h4>
+                <ol>
+                    <li>Seleccionar dispositivo/emulador en el desplegable superior</li>
+                    <li>Click en el botón <strong>Run 'app'</strong> (▶️ verde)</li>
+                    <li>O presionar <kbd>Shift</kbd> + <kbd>F10</kbd></li>
+                    <li>Esperar a que compile e instale (primera vez puede tardar 2-3 minutos)</li>
+                    <li>La app se abrirá automáticamente en el dispositivo</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h4>Desde Terminal (PowerShell)</h4>
+                <pre><code># Navegar al directorio del proyecto
+cd G:\2DAM\PMDM\MiRutaPersonal2
+
+# Compilar APK de debug
+.\gradlew.bat assembleDebug
+
+# Instalar en dispositivo conectado
+.\gradlew.bat installDebug
+
+# O en un solo comando
+.\gradlew.bat :app:installDebug
+
+# Ejecutar tests
+.\gradlew.bat :app:testDebugUnitTest</code></pre>
+            </div>
+
+            <div class="card">
+                <h4>Usando ADB Directamente</h4>
+                <pre><code># Instalar APK compilado
+adb install app\build\outputs\apk\debug\app-debug.apk
+
+# Iniciar la aplicación
+adb shell am start -n com.example.mirutapersonal2/.MainActivity
+
+# Ver logs en tiempo real
+adb logcat -s MiRutaPersonal2
+
+# Desinstalar
+adb uninstall com.example.mirutapersonal2</code></pre>
+            </div>
+
+            <h3>Paso 6: Conceder Permisos</h3>
+
+            <div class="alert alert-warning">
+                <strong>⚠️ Permisos en Runtime</strong><br>
+                La app solicitará permisos al iniciarse. Es crucial aceptarlos para el funcionamiento correcto.
+            </div>
+
+            <div class="card">
+                <h4>Permisos Requeridos</h4>
+                <table>
+                    <tr>
+                        <th>Permiso</th>
+                        <th>Cuándo se solicita</th>
+                        <th>Necesario</th>
+                    </tr>
+                    <tr>
+                        <td><code>ACCESS_FINE_LOCATION</code></td>
+                        <td>Al abrir la app</td>
+                        <td><strong>Sí</strong> - Sin GPS no funciona la app</td>
+                    </tr>
+                    <tr>
+                        <td><code>CAMERA</code></td>
+                        <td>Al añadir foto a waypoint</td>
+                        <td><strong>No</strong> - Waypoints sin foto permitidos</td>
+                    </tr>
+                    <tr>
+                        <td><code>INTERNET</code></td>
+                        <td>Automático (manifest)</td>
+                        <td><strong>Sí</strong> - Para tiles del mapa</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>Paso 7: Uso Básico</h3>
+
+            <div class="card">
+                <h4>🎬 Grabar una Ruta</h4>
+                <ol>
+                    <li>Asegurarse de estar en la pestaña <strong>MAPA</strong></li>
+                    <li>Tap en el FAB <strong>"Iniciar"</strong> (botón flotante azul, esquina inferior derecha)</li>
+                    <li>El mapa comenzará a grabar puntos GPS cada 10 segundos</li>
+                    <li>El panel superior mostrará métricas en tiempo real:
+                        <ul>
+                            <li>Distancia recorrida en metros</li>
+                            <li>Cronómetro (HH:MM:SS)</li>
+                            <li>Velocidad media en km/h</li>
+                        </ul>
+                    </li>
+                    <li>El botón cambiará a <strong>"Pausa"</strong> (opcional: pausar y reanudar)</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h4>📍 Añadir Waypoint</h4>
+                <ol>
+                    <li>Mientras se graba, tap en FAB <strong>"➕"</strong> (esquina inferior izquierda)</li>
+                    <li>En el diálogo:
+                        <ul>
+                            <li>Escribir descripción (obligatorio)</li>
+                            <li>Opcionalmente, tap en icono 📷 para capturar foto</li>
+                        </ul>
+                    </li>
+                    <li>Tap en <strong>"Guardar"</strong></li>
+                    <li>Aparecerá un marcador en el mapa en la ubicación actual</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h4>💾 Guardar Ruta</h4>
+                <ol>
+                    <li>Tap en <strong>"Detener"</strong> en el panel de métricas</li>
+                    <li>Se abrirá diálogo con nombre sugerido: <code>RUTA_DD/MM/YY_HH:MM:SS</code></li>
+                    <li>Editar nombre si se desea (o dejar por defecto)</li>
+                    <li>Tap en <strong>"Guardar"</strong></li>
+                    <li>La ruta se almacena en Room Database</li>
+                </ol>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Alternativa: Descartar</strong><br>
+                    Tap en "Descartar" eliminará la ruta sin guardar (incluye waypoints y fotos)
+                </div>
+            </div>
+
+            <div class="card">
+                <h4>🗺️ Ver Rutas Guardadas</h4>
+                <ol>
+                    <li>Navegar a la pestaña <strong>RUTAS</strong></li>
+                    <li>Tap en cualquier tarjeta de ruta</li>
+                    <li>Se abrirá automáticamente la pestaña MAPA mostrando:
+                        <ul>
+                            <li>Polilínea azul del recorrido completo</li>
+                            <li>Marcadores rojos en los waypoints</li>
+                            <li>Panel inferior con métricas de la ruta</li>
+                        </ul>
+                    </li>
+                    <li>Tap en <strong>"Waypoints"</strong> en el panel para ver lista con fotos</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h4>🗑️ Borrar Todos los Datos</h4>
+                <ol>
+                    <li>Navegar a la pestaña <strong>AJUSTES</strong></li>
+                    <li>Tap en <strong>"Borrar datos de rutas"</strong> (botón rojo)</li>
+                    <li>Confirmar en el diálogo de advertencia</li>
+                    <li>Se eliminarán todas las rutas, puntos y waypoints</li>
+                </ol>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Acción Irreversible</strong><br>
+                    Esta operación no se puede deshacer. Las fotos en disco permanecen.
+                </div>
+            </div>
+        </section>
+
+        <!-- Ampliaciones Voluntarias -->
+        <section id="ampliaciones">
+            <h2>✨ Ampliaciones Voluntarias Implementadas</h2>
+
+            <div class="alert alert-success">
+                <strong>✅ Funcionalidades adicionales desarrolladas</strong><br>
+                Se han implementado las siguientes ampliaciones voluntarias para mejorar la funcionalidad de la aplicación más allá de los requisitos básicos.
+            </div>
+
+            <div class="card" style="border-left: 4px solid #0f9d58;">
+                <h3>1. Exportación y Compartir Rutas en Formato GPX</h3>
+
+                <h4>Descripción</h4>
+                <p>Sistema completo de exportación de rutas guardadas al formato GPX 1.1 (GPS Exchange Format), permitiendo compartir las rutas con otras aplicaciones y usuarios.</p>
+
+                <h4>Funcionalidades Implementadas</h4>
+                <ul>
+                    <li>✅ Generación de archivos GPX 1.1 estándar</li>
+                    <li>✅ Inclusión de metadatos (nombre, fecha de creación)</li>
+                    <li>✅ Export de todos los puntos GPS como track points (&lt;trkpt&gt;)</li>
+                    <li>✅ Export de waypoints con descripciones (&lt;wpt&gt;)</li>
+                    <li>✅ Timestamps en formato ISO 8601</li>
+                    <li>✅ Botón de compartir en cada ruta guardada</li>
+                    <li>✅ Intent de compartir integrado con Android</li>
+                    <li>✅ Compatibilidad con WhatsApp, Email, Drive, Dropbox, etc.</li>
+                </ul>
+
+                <h4>Implementación Técnica</h4>
+                <p><strong>Generación del archivo GPX:</strong></p>
+                <pre><code>fun exportarRutaAGpx(ruta: Ruta, puntos: List&lt;PuntoRuta&gt;,
+                     waypoints: List&lt;Waypoint&gt;): File? {
+    val archivo = File(getExternalFilesDir(null), "ruta_\${ruta.id}.gpx")
+
+    val gpxContent = buildString {
+        appendLine("&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;")
+        appendLine("&lt;gpx version=\"1.1\" creator=\"Mi Ruta Personal 2\"...&gt;")
+        appendLine("  &lt;metadata&gt;")
+        appendLine("    &lt;name&gt;\${ruta.nombre}&lt;/name&gt;")
+        appendLine("    &lt;time&gt;\${formatoISO8601.format(Date(ruta.id))}&lt;/time&gt;")
+        appendLine("  &lt;/metadata&gt;")
+
+        // Exportar waypoints
+        waypoints.forEach { waypoint ->
+            appendLine("  &lt;wpt lat=\"\${waypoint.lat}\" lon=\"\${waypoint.lng}\"&gt;")
+            appendLine("    &lt;name&gt;\${waypoint.descripcion}&lt;/name&gt;")
+            appendLine("  &lt;/wpt&gt;")
+        }
+
+        // Exportar track
+        appendLine("  &lt;trk&gt;")
+        appendLine("    &lt;trkseg&gt;")
+        puntos.forEach { punto ->
+            appendLine("      &lt;trkpt lat=\"\${punto.lat}\" lon=\"\${punto.lng}\"&gt;")
+            appendLine("        &lt;time&gt;\${formatoISO8601.format(Date(punto.timestamp))}&lt;/time&gt;")
+            appendLine("      &lt;/trkpt&gt;")
+        }
+        appendLine("    &lt;/trkseg&gt;")
+        appendLine("  &lt;/trk&gt;")
+        appendLine("&lt;/gpx&gt;")
+    }
+
+    archivo.writeText(gpxContent)
+    return archivo
+}</code></pre>
+
+                <p><strong>Intent de compartir:</strong></p>
+                <pre><code>val shareIntent = Intent().apply {
+    action = Intent.ACTION_SEND
+    type = "application/gpx+xml"
+    putExtra(Intent.EXTRA_STREAM, uri)
+    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+}
+
+context.startActivity(Intent.createChooser(shareIntent, "Compartir archivo GPX"))</code></pre>
+
+                <p><strong>Configuración FileProvider (file_provider_paths.xml):</strong></p>
+                <pre><code>&lt;paths&gt;
+    &lt;external-files-path name="gpx_files" path="." /&gt;
+&lt;/paths&gt;</code></pre>
+
+                <h4>Beneficios de la Implementación</h4>
+                <ul>
+                    <li><strong>Interoperabilidad:</strong> Las rutas se pueden abrir en Wikiloc, Strava, Komoot, Google Earth, Garmin Connect, etc.</li>
+                    <li><strong>Portabilidad:</strong> Los usuarios pueden hacer backup de sus rutas o compartirlas con amigos</li>
+                    <li><strong>Estándar abierto:</strong> GPX es el formato universal para datos GPS</li>
+                    <li><strong>Sin dependencias:</strong> Implementación 100% propia sin librerías externas</li>
+                </ul>
+
+                <h4>Casos de Uso</h4>
+                <ol>
+                    <li>Compartir ruta por WhatsApp con amigos para que la sigan</li>
+                    <li>Enviar por email para abrir en ordenador</li>
+                    <li>Subir a Google Drive como backup</li>
+                    <li>Importar en Wikiloc para publicar</li>
+                    <li>Analizar en Strava para ver estadísticas avanzadas</li>
+                </ol>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #0f9d58;">
+                <h3>2. Icono de Ubicación Personalizado Estilo Google Maps</h3>
+
+                <h4>Descripción</h4>
+                <p>Icono vectorial personalizado para mostrar la ubicación actual del usuario en el mapa, con un diseño moderno similar al de Google Maps.</p>
+
+                <h4>Características</h4>
+                <ul>
+                    <li>✅ Diseño de círculos concéntricos (halo + punto central)</li>
+                    <li>✅ Colores Material Design (#4285F4)</li>
+                    <li>✅ Vector drawable escalable (32x32dp)</li>
+                    <li>✅ Efecto visual profesional</li>
+                </ul>
+
+                <h4>Implementación</h4>
+                <pre><code>&lt;!-- res/drawable/ic_my_location.xml --&gt;
+&lt;vector android:width="32dp" android:height="32dp"&gt;
+    &lt;!-- Círculo exterior azul claro (halo) --&gt;
+    &lt;path android:fillColor="#80D1E8FF" .../&gt;
+
+    &lt;!-- Círculo medio azul --&gt;
+    &lt;path android:fillColor="#4285F4" .../&gt;
+
+    &lt;!-- Punto central --&gt;
+    &lt;path android:fillColor="#1A73E8" .../&gt;
+&lt;/vector&gt;</code></pre>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #0f9d58;">
+                <h3>3. Actualización de Ubicación en Tiempo Real</h3>
+
+                <h4>Descripción</h4>
+                <p>Separación de la frecuencia de actualización visual (cada 2 segundos) del guardado en base de datos (cada 10 segundos) para mejorar la experiencia de usuario.</p>
+
+                <h4>Beneficios</h4>
+                <ul>
+                    <li>✅ Visualización fluida del movimiento en el mapa</li>
+                    <li>✅ El usuario ve su posición actualizada casi en tiempo real</li>
+                    <li>✅ No sobrecarga la base de datos con puntos innecesarios</li>
+                    <li>✅ Mejor balance entre UX y rendimiento</li>
+                </ul>
+
+                <h4>Implementación</h4>
+                <pre><code>// Actualización visual cada 2 segundos
+LaunchedEffect(estadoGrabacion) {
+    if (estadoGrabacion == EstadoGrabacion.GRABANDO) {
+        while (isActive) {
+            ubicacionVm.obtenerUbicacionActual()
+            delay(2_000L) // 2 segundos
+        }
+    }
+}
+
+// Guardado en BD cada 10 segundos (en ViewModel)
+timerJob = viewModelScope.launch {
+    while (true) {
+        delay(10_000L) // 10 segundos
+        guardarPunto(ubicacion)
+    }
+}</code></pre>
+            </div>
+
+            <h3>Resumen de Ampliaciones</h3>
+            <div class="tech-stack">
+                <div class="tech-item" style="background-color: #e8f5e9;">
+                    <div class="tech-name">Exportación GPX</div>
+                    <div class="tech-version">✅ Implementado</div>
+                </div>
+                <div class="tech-item" style="background-color: #e8f5e9;">
+                    <div class="tech-name">Icono Personalizado</div>
+                    <div class="tech-version">✅ Implementado</div>
+                </div>
+                <div class="tech-item" style="background-color: #e8f5e9;">
+                    <div class="tech-name">Ubicación Tiempo Real</div>
+                    <div class="tech-version">✅ Implementado</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stack Tecnológico -->
+        <section>
+            <h2>🛠️ Stack Tecnológico</h2>
+
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <div class="tech-name">Kotlin</div>
+                    <div class="tech-version">1.9.0</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Jetpack Compose</div>
+                    <div class="tech-version">BOM 2024.10.00</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Room Database</div>
+                    <div class="tech-version">2.6.1</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">OSMDroid</div>
+                    <div class="tech-version">6.1.18</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Play Services Location</div>
+                    <div class="tech-version">21.0.1</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Coil (Imágenes)</div>
+                    <div class="tech-version">2.5.0</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Coroutines</div>
+                    <div class="tech-version">1.7.3</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Material 3</div>
+                    <div class="tech-version">Compose</div>
+                </div>
+            </div>
+
+            <h3>Configuración de Gradle</h3>
+            <div class="card">
+                <pre><code>android {
+    compileSdk = 36
+    defaultConfig {
+        minSdk = 24  // Android 7.0 Nougat
+        targetSdk = 36
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = "11"
+    }
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Debugging -->
+        <section>
+            <h2>🐛 Debugging y Troubleshooting</h2>
+
+            <h3>Filtrar Logs de la Aplicación</h3>
+            <div class="card">
+                <pre><code># PowerShell - Solo logs de la app
+adb logcat | Select-String "com.example.mirutapersonal2"
+
+# Limpiar logcat antes de ejecutar
+adb logcat -c
+
+# Ver en tiempo real con filtro
+adb logcat -s "RutaGrabacionViewModel"</code></pre>
+            </div>
+
+            <h3>Inspeccionar Base de Datos</h3>
+            <div class="card">
+                <ol>
+                    <li>En Android Studio: <strong>View → Tool Windows → Device File Explorer</strong></li>
+                    <li>Navegar a: <code>/data/data/com.example.mirutapersonal2/databases/</code></li>
+                    <li>Descargar <code>ruta_personal_db</code></li>
+                    <li>Abrir con <strong>DB Browser for SQLite</strong> (herramienta externa)</li>
+                    <li>Inspeccionar tablas: ruta, punto_ruta, waypoint</li>
+                </ol>
+            </div>
+
+            <h3>Problemas Comunes</h3>
+
+            <div class="card">
+                <h4>❌ "App no responde" al grabar</h4>
+                <p><strong>Causa:</strong> Operaciones de Room en main thread</p>
+                <p><strong>Verificar:</strong> Todas las funciones suspend están en viewModelScope.launch</p>
+            </div>
+
+            <div class="card">
+                <h4>❌ Mapa en blanco</h4>
+                <p><strong>Posibles causas:</strong></p>
+                <ul>
+                    <li>Sin conexión a Internet (tiles no se descargan)</li>
+                    <li>Permiso de ubicación denegado</li>
+                    <li>Configuración de OSMDroid no inicializada</li>
+                </ul>
+                <p><strong>Solución:</strong> Verificar logs y permisos en Ajustes del sistema</p>
+            </div>
+
+            <div class="card">
+                <h4>❌ Cámara no abre</h4>
+                <p><strong>Verificar:</strong></p>
+                <ul>
+                    <li>Permiso CAMERA concedido</li>
+                    <li>FileProvider correctamente configurado en manifest</li>
+                    <li>Archivo <code>file_provider_paths.xml</code> existe</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Seguridad -->
+        <section>
+            <h2>🔐 Seguridad y Privacidad</h2>
+
+            <div class="card">
+                <h4>Política de Datos</h4>
+                <ul>
+                    <li>✓ <strong>Todos los datos se almacenan localmente</strong> en el dispositivo</li>
+                    <li>✓ <strong>No hay servidores externos</strong> ni envío de telemetría</li>
+                    <li>✓ <strong>No se requiere registro</strong> ni login</li>
+                    <li>✓ <strong>Fotos almacenadas en carpeta privada</strong> de la app</li>
+                    <li>✓ <strong>Datos eliminados al desinstalar</strong> (excepto fotos en externo)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Justificación de Permisos</h4>
+                <table>
+                    <tr>
+                        <th>Permiso</th>
+                        <th>Uso</th>
+                        <th>Obligatorio</th>
+                    </tr>
+                    <tr>
+                        <td>ACCESS_FINE_LOCATION</td>
+                        <td>Obtener coordenadas GPS precisas para grabar rutas</td>
+                        <td>Sí</td>
+                    </tr>
+                    <tr>
+                        <td>ACCESS_COARSE_LOCATION</td>
+                        <td>Fallback si GPS preciso no disponible</td>
+                        <td>Sí</td>
+                    </tr>
+                    <tr>
+                        <td>CAMERA</td>
+                        <td>Capturar fotos para waypoints</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>INTERNET</td>
+                        <td>Descargar tiles del mapa OpenStreetMap</td>
+                        <td>Sí (solo mapas)</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--geist-border); color: var(--geist-secondary); font-size: 14px; text-align: center;">
+            <p><strong>Mi Ruta Personal 2</strong> - Documentación Técnica</p>
+            <p>Proyecto académico 2DAM - Programación Multimedia y Dispositivos Móviles</p>
+            <p style="margin-top: 12px;">
+                Generado: 19 de Febrero de 2026 | Versión: 1.1 (con ampliaciones voluntarias)
+            </p>
+            <p style="margin-top: 8px;">
+                <strong>Ampliaciones implementadas:</strong> Exportación GPX, Icono personalizado, Ubicación en tiempo real
+            </p>
+            <p style="margin-top: 8px; font-size: 12px;">
+                Diseño basado en <strong>Geist Design System</strong> con tipografía <strong>Inter</strong>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
+
